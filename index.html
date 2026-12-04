@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Reading — The art of deception</title>
+<style>
+:root{--bg:#fff;--panel:#fff;--text:#30343b;--muted:#68717c;--accent:#d71920;--line:#d9dde3;--soft:#f7f8fa;--input:#fff;--good:#eaf6ee;--goodline:#29965b;--bad:#fff0f1;--badline:#d83a48;--shadow:0 10px 30px #1822350b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body:before{content:"";position:fixed;left:0;top:0;bottom:0;width:7px;background:linear-gradient(#d71920 0 67%,#858b94 67%);z-index:10}
+button,input,select{font:inherit}.topbar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 25px 0 32px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-size:18px;font-weight:800;color:var(--accent);letter-spacing:-.4px}.theme{border:1px solid var(--line);border-radius:9px;padding:8px 13px;background:var(--soft);color:var(--text);cursor:pointer;font-size:13px;font-weight:650}
+.layout{max-width:1600px;margin:auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(450px,.92fr);height:calc(100vh - 60px);background:var(--panel);box-shadow:var(--shadow)}
+.passage,.questions{overflow-y:auto;min-width:0;padding:28px clamp(20px,2.8vw,42px) 42px}.passage{border-right:1px solid var(--line)}
+.kicker{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 8px}
+h1{font-size:25px;line-height:1.25;margin:0 0 8px;letter-spacing:-.5px}.passage-title{font-size:22px;color:var(--accent);margin:18px 0 7px}.subtitle{font-size:14px;font-style:italic;color:var(--muted);margin:0 0 17px}
+.instruction{font-size:13px;color:var(--muted);margin:0 0 15px}.passage-content{font-size:14px;line-height:1.78}.passage-content p{margin:0 0 17px}
+.group{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:17px;margin:0 0 18px}
+.group h2{font-size:17px;margin:0 0 5px}.group .instruction{margin:0 0 13px}
+.timer{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:13px 15px;margin-bottom:18px}
+.timer-head{display:flex;justify-content:space-between;align-items:center}.timer h2{font-size:15px;margin:0}.clock{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0}
+.timer-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.timer-controls label{font-size:11px;color:var(--muted)}.timer input{width:52px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--text);text-align:center}
+.btn{border:0;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#e9ebef;color:#303640}
+.question{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin:9px 0}
+.qtitle{display:flex;gap:9px;align-items:flex-start;font-weight:650;line-height:1.45;margin-bottom:9px}
+.qnum{display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px;height:24px;border-radius:7px;background:#fff0f1;color:var(--accent);font-size:12px;font-weight:800}
+.options{display:grid;gap:7px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;background:var(--panel);font-size:12px;line-height:1.4}
+.option:hover{border-color:#d58b91}.option:has(input:checked){border-color:var(--accent);background:#fff5f5;box-shadow:inset 3px 0 var(--accent)}.option input{accent-color:var(--accent);margin:2px 0 0;flex:0 0 auto}
+.word-list{border:1px dashed #9eacc0;border-radius:10px;padding:12px;background:var(--panel);margin:10px 0 13px;font-size:12px;line-height:1.8}
+.word-list strong{color:var(--accent);margin-right:3px}.summary-text{font-size:13px;line-height:2.45}
+.answer-select{border:1px solid #9eacc0;border-radius:7px;background:var(--panel);color:var(--text);padding:4px 7px;min-width:58px;font-weight:750;cursor:pointer;margin:0 3px}
+.answer-select:focus,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drag-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.drag-option{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:12px;line-height:1.35;cursor:grab;user-select:none;touch-action:manipulation;text-align:left;color:var(--text)}
+.drag-option b{color:var(--accent);min-width:13px}.drag-option:active{cursor:grabbing}.drag-option.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:#fff5f5}.drag-option.used{display:none}
+.drop-gap{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:90px;min-height:36px;padding:5px 8px;margin:2px 3px;border:1px dashed #8b9ab0;border-radius:8px;background:var(--panel);color:var(--muted);font-size:11px;font-weight:750;cursor:pointer;line-height:1.25}
+.drop-gap.filled{border-style:solid;border-color:#9eacc0;color:var(--text);background:var(--panel)}.drop-gap.drag-over{background:var(--good);border:2px dashed var(--goodline)}
+.drop-gap .placed-letter{color:var(--accent);margin-right:5px}
+body.dark .drag-option{background:#11151a}body.dark .drag-option.selected{background:#28191e}body.dark .drop-gap{background:#0e1217;color:var(--text)}
+@media(max-width:560px){.drag-bank{grid-template-columns:repeat(2,minmax(0,1fr))}.drop-gap{min-width:82px}}
+.tf-question{padding:10px 0;border-bottom:1px solid var(--line)}.tf-question:last-child{border-bottom:0}.tf-line{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:650;line-height:1.45;margin-bottom:8px}
+.tf-options{display:flex;gap:7px;flex-wrap:wrap;padding-left:34px}.tf-option{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel);font-size:12px;cursor:pointer}.tf-option input{accent-color:var(--accent);margin:0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.actions .btn{padding:12px}
+.results{display:none;margin-top:17px;border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--panel)}.results.show{display:block}
+.score{font-size:21px;font-weight:800;margin:0 0 4px}.score-note{font-size:12px;color:var(--muted);margin:0 0 12px}
+.feedback{padding:9px 11px;border-radius:8px;margin:7px 0;font-size:12px}.feedback.correct{background:var(--good);border-left:3px solid var(--goodline)}.feedback.incorrect{background:var(--bad);border-left:3px solid var(--badline)}
+.correct-answer{border-color:var(--goodline)!important;background:var(--good)!important}.wrong-answer{border-color:var(--badline)!important;background:var(--bad)!important}
+.evidence{background:#fff0a8!important;color:#382900!important;border-radius:3px;padding:0 2px}
+.highlight{border-radius:3px;padding:0 1px}.highlight-yellow{background:#fff0a8!important;color:#382900!important}.highlight-green{background:#bce8c9!important;color:#153d25!important}
+.highlight-toolbar{display:none;position:absolute;z-index:30;background:var(--panel);border:1px solid var(--line);box-shadow:0 5px 20px #0002;border-radius:9px;padding:5px;gap:5px}.highlight-toolbar button{border:0;border-radius:6px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer}.hl-yellow{background:#fff0a8;color:#382900}.hl-green{background:#bce8c9;color:#153d25}
+body.dark{--bg:#080a0d;--panel:#101318;--text:#edf0f4;--muted:#a0a8b4;--line:#2b3039;--soft:#171b21;--input:#0e1217;--good:#102a1d;--goodline:#48c982;--bad:#30181d;--badline:#ff6975;--shadow:0 10px 35px #0007}
+body.dark .topbar{background:#0d1014}body.dark .option,body.dark .tf-option{background:#11151a}body.dark .option:has(input:checked),body.dark .tf-option:has(input:checked){background:#28191e;border-color:#ff5965}
+body.dark .qnum{background:#351b20;color:#ff6975}body.dark .secondary{background:#303640;color:#f2f4f7}body.dark .answer-select{background:#0e1217;color:var(--text)}
+body.dark .evidence,body.dark .evidence *{background:#fff0a8!important;color:#332600!important;text-shadow:none!important}
+body.dark .highlight-yellow,body.dark .highlight-yellow *{background:#fff0a8!important;color:#332600!important}
+body.dark .highlight-green,body.dark .highlight-green *{background:#bce8c9!important;color:#153d25!important}
+body.dark .correct-answer,body.dark .correct-answer *{color:#12351f!important}body.dark .wrong-answer,body.dark .wrong-answer *{color:#50151b!important}
+body.dark .word-list{background:#11151a}
+@media(max-width:900px){.layout{grid-template-columns:1fr;height:auto}.passage,.questions{overflow:visible;padding:24px 20px 34px}.passage{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.topbar{height:55px;padding:0 15px 0 23px}.layout{height:auto}.passage,.questions{padding:21px 15px 28px}h1{font-size:22px}.word-list{line-height:2.1}.tf-options{padding-left:0}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">IELTS Reading</div><button class="theme" id="themeToggle" type="button">🌙 Night Mode</button></header>
+<main class="layout">
+<section class="passage" id="passagePanel">
+<p class="kicker">Reading Passage 3 · Questions 27–40</p>
+<h1>Academic Reading Practice</h1>
+<h2 class="passage-title">The art of deception</h2>
+<p class="subtitle">Do tiny changes of facial expression show whether someone is telling lies?</p>
+<p class="instruction">You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.</p>
+<div class="passage-content" id="passageText">
+<p><em>Do tiny changes of facial expression show whether someone is telling lies?</em></p>
+<p>Forty years ago, the research psychologist Dr Paul Ekman was addressing a group of young psychiatrists in training when he was asked a question, the answer to which has kept him busy ever since. Suppose, the group wanted to know, a particular patient swears they are telling the truth. They look and sound sincere. So here is the question: is there any way you can be sure they are telling the truth? Ekman did not know the answer then, but wanted to find out.</p>
+<p>As part of his research, he had already filmed a series of 12-minute interviews with psychiatric patients. In a subsequent conversation, one of the patients told him that she had lied to him. So Ekman sat and looked at the film but saw nothing noteworthy. Then he slowed it down and looked again. Then he slowed it even further. And suddenly there, across just two frames of the film, he saw it: an intense expression of extreme anguish. It lasted less than a 15th of a second, but once he had spotted the first expression, he soon found three more examples in that same interview. He termed this discovery 'micro-expressions': very rapid, intense demonstrations of emotion that the subject intended to be concealed.</p>
+<p>Over the course of the next four decades, Ekman successfully demonstrated a proposition first suggested by Charles Darwin: that the ways in which we express rage, disgust, contempt, fear, surprise, happiness, and sadness are universal. The facial muscles triggered by those seven basic emotions are, he has shown, essentially standard, regardless of language and culture, from the US to Japan, and Brazil to Papua New Guinea. What is more, expressions of emotion are impossible to suppress and, particularly when we are lying, micro-expressions of powerfully felt emotions will inevitably flit across our faces before we get the chance to stop them.</p>
+<p>Fortunately for liars, most people will fail to spot these fleeting signals of inner torment. Of the 15,000 Ekman has tested, only 50 people, whom he calls 'naturals', have been able to do it. But given a little more training, Ekman says, almost anyone can develop the skill. He should know: since these tests were completed in the mid-1980s and the first publication of his research, he has been called in by the FBI and CIA (among countless more law-enforcement and other agencies around the world), not just to solve cases, but to teach them how to use this technique themselves. He has held workshops for defence and prosecution lawyers, health professionals, even jealous spouses, all of them wanting to know exactly when someone is not being 100 per cent candid.</p>
+<p>Most recently, Ekman's research has resulted in a new television series about the exploits of the fictional Dr Cal Lightman, a scientist who studies involuntary body language to discover not only if you are lying, but why you have been motivated to do so. According to the publicity blurb, Lightman is a 'human lie detector', even more accurate than a polygraph test. Ekman confesses he was sceptical when the producer first approached him with the idea of turning his life's work into a TV series, and initially would have stopped the project if he could. In particular, he was fearful that the show would exaggerate the effectiveness of his techniques and create the quite inaccurate impression among audiences that criminals could no longer hope to get away with lying. In the worst case scenario, he was concerned about unfair convictions: that one day someone not properly trained in his techniques might be sitting on a jury and wrongly find someone guilty of a crime simply on the basis of a television programme.</p>
+<p>In the end though, he was won over because the series is unusual in several respects. It is the first time, as far as Ekman is aware, that a commercial TV drama has been based on the work of just one scientist. That scientist is also deeply involved in the project, talking through plot ideas and checking five successive drafts of each script to ensure details are correct. He was also impressed with the producer's manifestly serious and well-intentioned reasons for making the programme. Now that the first series has been completed, he believes probably 80–90 per cent of the show is based on fact, and that's good enough for what is, after all, a drama, not a documentary.</p>
+<p>Ekman, incidentally, professes to have been a terrible liar ever since he was a small boy and observes that the ability to detect a lie and the ability to lie successfully are completely unrelated. He has been asked by people running for high office if he could teach them to become 'more credible' with the public, but has always refused to use his skills in that way on ethical grounds. He also insists that there are various kinds of lies. A 'true' lie can be identified by having two essential characteristics: there must be a deliberate intent to mislead and there must be no notification that this is what is occurring. This means that an actor or a poker player isn't a true liar. They're supposed to be deceiving you, it's part of the game, and the same is true of flattery. He prefers to focus on the kinds of lies where the liar would be in grave trouble if they were found out, and where the target would feel properly aggrieved if they knew.</p>
+</div>
+</section>
+<section class="questions" id="questionsPanel">
+<div class="timer">
+<div class="timer-head"><h2>Test timer</h2><span class="kicker" style="margin:0">Optional</span></div>
+<div class="clock" id="clock">20:00</div>
+<div class="timer-controls"><label for="mins">Min</label><input id="mins" type="number" min="0" max="180" value="20"><label for="secs">Sec</label><input id="secs" type="number" min="0" max="59" value="0"><button class="btn secondary" id="setTimer">Set</button><button class="btn primary" id="startTimer">Start</button><button class="btn secondary" id="pauseTimer">Pause</button><button class="btn secondary" id="resetTimer">Reset</button></div>
+</div>
+
+<div class="group">
+<h2>Questions 27–31</h2><p class="instruction">Choose the correct letter, A, B, C or D.</p>
+<div id="mcQuestions">
+<div class="question" id="mcq-q27"><div class="qtitle"><span class="qnum">27</span><span>According to the writer, Ekman became interested in lying after a question from his</span></div><div class="options">
+<label class="option"><input type="radio" name="q27" value="A"><span><b>A</b> peers</span></label><label class="option"><input type="radio" name="q27" value="B"><span><b>B</b> patients</span></label><label class="option"><input type="radio" name="q27" value="C"><span><b>C</b> students</span></label><label class="option"><input type="radio" name="q27" value="D"><span><b>D</b> teachers</span></label></div></div>
+<div class="question" id="mcq-q28"><div class="qtitle"><span class="qnum">28</span><span>The writer refers to the 12-minute interviews in order to</span></div><div class="options">
+<label class="option"><input type="radio" name="q28" value="A"><span><b>A</b> illustrate how frequently patients lie.</span></label><label class="option"><input type="radio" name="q28" value="B"><span><b>B</b> describe the origins of Ekman's theories.</span></label><label class="option"><input type="radio" name="q28" value="C"><span><b>C</b> compare Ekman's research to previous studies.</span></label><label class="option"><input type="radio" name="q28" value="D"><span><b>D</b> show how patients' behaviour is affected by filming.</span></label></div></div>
+<div class="question" id="mcq-q29"><div class="qtitle"><span class="qnum">29</span><span>What is the writer's point in the third paragraph?</span></div><div class="options">
+<label class="option"><input type="radio" name="q29" value="A"><span><b>A</b> Micro-expressions are common to all people.</span></label><label class="option"><input type="radio" name="q29" value="B"><span><b>B</b> Recent research has refuted an old idea.</span></label><label class="option"><input type="radio" name="q29" value="C"><span><b>C</b> With practice we can learn to control our micro-expressions.</span></label><label class="option"><input type="radio" name="q29" value="D"><span><b>D</b> Human society is too complex to allow for generalisations.</span></label></div></div>
+<div class="question" id="mcq-q30"><div class="qtitle"><span class="qnum">30</span><span>What are we told about Ekman's conclusions from his tests?</span></div><div class="options">
+<label class="option"><input type="radio" name="q30" value="A"><span><b>A</b> It's natural for people to lie.</span></label><label class="option"><input type="radio" name="q30" value="B"><span><b>B</b> Few untrained people can detect lying.</span></label><label class="option"><input type="radio" name="q30" value="C"><span><b>C</b> Most liars suffer from periods of depression.</span></label><label class="option"><input type="radio" name="q30" value="D"><span><b>D</b> All of his subjects were trained to identify micro-expressions.</span></label></div></div>
+<div class="question" id="mcq-q31"><div class="qtitle"><span class="qnum">31</span><span>What point does the writer make about Ekman's techniques in the fourth paragraph?</span></div><div class="options">
+<label class="option"><input type="radio" name="q31" value="A"><span><b>A</b> They take decades to teach.</span></label><label class="option"><input type="radio" name="q31" value="B"><span><b>B</b> They have been in great demand.</span></label><label class="option"><input type="radio" name="q31" value="C"><span><b>C</b> They have aroused the suspicions of some agencies.</span></label><label class="option"><input type="radio" name="q31" value="D"><span><b>D</b> They can be used by a limited range of occupations.</span></label></div></div>
+</div></div>
+
+<div class="group">
+<h2>Questions 32–36</h2>
+<p class="instruction">Complete the summary using the list of words, A–I, below. Write the correct letter, A–I, in boxes 32–36 on your answer sheet.</p>
+<div class="question">
+<div class="qtitle"><span class="qnum">A–I</span><span>The television series based on Ekman's work</span></div>
+<div class="word-list"><b>Word List</b><div class="drag-bank" id="dragBank" aria-label="Draggable word options"></div></div>
+<div class="summary-text">A new TV series based on Ekman's work features a hero named Lightman, who detects lies. Initially, Ekman was unenthusiastic about the TV project because he feared the possibility of encouraging viewers'
+<button class="drop-gap" id="q32" data-q="32" type="button" aria-label="Answer for question 32">32 · Drop here</button>.
+For example, he was worried that one day the programme could result in
+<button class="drop-gap" id="q33" data-q="33" type="button" aria-label="Answer for question 33">33 · Drop here</button>
+not being carried out. Ultimately though, he has given the show his blessing because he is not aware of any other comparable programme based on a single person's
+<button class="drop-gap" id="q34" data-q="34" type="button" aria-label="Answer for question 34">34 · Drop here</button>.
+The
+<button class="drop-gap" id="q35" data-q="35" type="button" aria-label="Answer for question 35">35 · Drop here</button>
+of the show's producer have been another pleasant surprise and, considering the genre of the programme, Ekman is happy with the show's overall
+<button class="drop-gap" id="q36" data-q="36" type="button" aria-label="Answer for question 36">36 · Drop here</button>.
+</div></div></div>
+
+<div class="group">
+<h2>Questions 37–40</h2>
+<p class="instruction">Do the following statements agree with the claims of the writer in Reading Passage 3? In boxes 37–40 on your answer sheet, write:</p>
+<div class="instruction"><b>YES</b> if the statement agrees with the claims of the writer<br><b>NO</b> if the statement contradicts the claims of the writer<br><b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this</div>
+<div id="ynQuestions">
+<div class="tf-question" id="tf-q37"><div class="tf-line"><span class="qnum">37</span><span>Ekman regrets the lies he told as a child.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q37" value="YES">YES</label><label class="tf-option"><input type="radio" name="q37" value="NO">NO</label><label class="tf-option"><input type="radio" name="q37" value="NOT GIVEN">NOT GIVEN</label></div></div>
+<div class="tf-question" id="tf-q38"><div class="tf-line"><span class="qnum">38</span><span>People who are good at lying tend to be good at detecting lies.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q38" value="YES">YES</label><label class="tf-option"><input type="radio" name="q38" value="NO">NO</label><label class="tf-option"><input type="radio" name="q38" value="NOT GIVEN">NOT GIVEN</label></div></div>
+<div class="tf-question" id="tf-q39"><div class="tf-line"><span class="qnum">39</span><span>Ekman has worked with poker players to help them lie more convincingly.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q39" value="YES">YES</label><label class="tf-option"><input type="radio" name="q39" value="NO">NO</label><label class="tf-option"><input type="radio" name="q39" value="NOT GIVEN">NOT GIVEN</label></div></div>
+<div class="tf-question" id="tf-q40"><div class="tf-line"><span class="qnum">40</span><span>Ekman is more interested in the types of lies with serious consequences.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q40" value="YES">YES</label><label class="tf-option"><input type="radio" name="q40" value="NO">NO</label><label class="tf-option"><input type="radio" name="q40" value="NOT GIVEN">NOT GIVEN</label></div></div>
+</div></div>
+
+<div class="actions"><button class="btn primary" id="submit">Check answers</button><button class="btn secondary" id="resetTest">Reset test</button></div>
+<div class="results" id="results" aria-live="polite"></div>
+</section></main>
+<div class="highlight-toolbar" id="highlightToolbar"><button class="hl-yellow" id="yellowHighlight">Yellow highlight</button><button class="hl-green" id="greenHighlight">Green highlight</button></div>
+<script>
+const answerKey={27:"C",28:"B",29:"A",30:"B",31:"B",32:"C",33:"E",34:"H",35:"D",36:"F",37:"NOT GIVEN",38:"NO",39:"NOT GIVEN",40:"YES"};
+const numbers=Array.from({length:14},(_,i)=>i+27);
+let remaining=1200,timer=null,running=false;
+const clock=document.getElementById("clock");
+function renderClock(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");clock.style.color=remaining<=60?"#d71920":""}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}running=false}
+function startTimer(){if(running||remaining<=0)return;running=true;timer=setInterval(()=>{remaining--;renderClock();if(remaining<=0){stopTimer();}},1000)}
+function resetTimer(){stopTimer();remaining=1200;document.getElementById("mins").value=20;document.getElementById("secs").value=0;renderClock()}
+document.getElementById("setTimer").addEventListener("click",()=>{stopTimer();let m=Math.max(0,Math.min(180,Number(document.getElementById("mins").value)||0));let s=Math.max(0,Math.min(59,Number(document.getElementById("secs").value)||0));remaining=m*60+s;renderClock()});
+document.getElementById("startTimer").addEventListener("click",startTimer);
+document.getElementById("pauseTimer").addEventListener("click",stopTimer);
+document.getElementById("resetTimer").addEventListener("click",resetTimer);
+renderClock();
+
+document.getElementById("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("dark");document.getElementById("themeToggle").textContent=document.body.classList.contains("dark")?"☀️ Light Mode":"🌙 Night Mode"});
+const summaryWords={A:"consequences",B:"crimes",C:"false beliefs",D:"motives",E:"justice",F:"accuracy",G:"acting",H:"research",I:"ratings"};
+const summaryAssignments={};let selectedWord="";
+const dragBank=document.getElementById("dragBank");
+Object.entries(summaryWords).forEach(([letter,word])=>{const option=document.createElement("button");option.type="button";option.className="drag-option";option.draggable=true;option.dataset.letter=letter;option.innerHTML=`<b>${letter}</b><span>${word}</span>`;option.addEventListener("click",()=>{selectedWord=selectedWord===letter?"":letter;refreshDragUI()});option.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",letter);e.dataTransfer.effectAllowed="move";selectedWord=letter});option.addEventListener("dragend",refreshDragUI);dragBank.appendChild(option)});
+function assignWord(q,letter){if(!letter)return;if(Object.values(summaryAssignments).includes(letter)&&summaryAssignments[q]!==letter)return;summaryAssignments[q]=letter;selectedWord="";refreshDragUI();updateAnswered()}
+function refreshDragUI(){document.querySelectorAll(".drag-option").forEach(el=>{const letter=el.dataset.letter;el.classList.toggle("used",Object.values(summaryAssignments).includes(letter));el.classList.toggle("selected",selectedWord===letter)});document.querySelectorAll(".drop-gap").forEach(g=>{const letter=summaryAssignments[g.dataset.q];g.classList.toggle("filled",!!letter);g.innerHTML=letter?`<span class="placed-letter">${letter}</span>${summaryWords[letter]}`:`${g.dataset.q} · Drop here`;g.setAttribute("aria-label",`Question ${g.dataset.q}: ${letter?letter+" "+summaryWords[letter]:"empty answer gap"}`)})}
+document.querySelectorAll(".drop-gap").forEach(g=>{g.addEventListener("click",()=>{const q=g.dataset.q;if(selectedWord){assignWord(q,selectedWord)}else if(summaryAssignments[q]){delete summaryAssignments[q];refreshDragUI();updateAnswered()}});g.addEventListener("dragover",e=>{e.preventDefault();g.classList.add("drag-over")});g.addEventListener("dragleave",()=>g.classList.remove("drag-over"));g.addEventListener("drop",e=>{e.preventDefault();g.classList.remove("drag-over");assignWord(g.dataset.q,e.dataTransfer.getData("text/plain"))})});
+refreshDragUI();
+function getAnswer(n){if(n>=27&&n<=31||n>=37&&n<=40){return document.querySelector(`input[name="q${n}"]:checked`)?.value||""}return summaryAssignments[n]||""}
+function updateAnswered(){let count=0;numbers.forEach(n=>{if(getAnswer(n))count++});document.title=`IELTS Reading — The art of deception (${count}/14)`;document.querySelectorAll(".qnum").forEach(()=>{});document.querySelectorAll("input[type=radio],select").forEach(el=>el.addEventListener("change",()=>{}));}
+document.querySelectorAll("input[type=radio]").forEach(el=>el.addEventListener("change",updateAnswered));
+const toolbar=document.getElementById("highlightToolbar");let savedRange=null;
+document.addEventListener("mouseup",()=>{setTimeout(()=>{const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){toolbar.style.display="none";return}const r=sel.getRangeAt(0);if(document.getElementById("passageText").contains(r.commonAncestorContainer)){savedRange=r.cloneRange();const rect=r.getBoundingClientRect();toolbar.style.display="flex";toolbar.style.left=(window.scrollX+rect.left+rect.width/2-toolbar.offsetWidth/2)+"px";toolbar.style.top=(window.scrollY+rect.top-toolbar.offsetHeight-9)+"px"}else toolbar.style.display="none"},0)});
+function addHighlight(cls){if(!savedRange)return;const span=document.createElement("span");span.className="highlight "+cls;try{const fragment=savedRange.extractContents();span.appendChild(fragment);savedRange.insertNode(span)}catch(e){}window.getSelection().removeAllRanges();toolbar.style.display="none";savedRange=null}
+document.getElementById("yellowHighlight").addEventListener("click",()=>addHighlight("highlight-yellow"));
+document.getElementById("greenHighlight").addEventListener("click",()=>addHighlight("highlight-green"));
+document.getElementById("passageText").addEventListener("click",e=>{const h=e.target.closest(".highlight");if(h){if(confirm("Remove this highlight?"))h.replaceWith(...h.childNodes)}});
+function normalize(v){return (v||"").trim().toUpperCase()}
+function checkAnswers(){
+ stopTimer();let score=0;const results=document.getElementById("results");results.innerHTML="";document.querySelectorAll(".correct-answer,.wrong-answer").forEach(e=>e.classList.remove("correct-answer","wrong-answer"));
+ numbers.forEach(n=>{const user=getAnswer(n),correct=answerKey[n],ok=normalize(user)===correct;if(ok)score++;
+ let el;if(n<=31)el=document.getElementById("mcq-q"+n);else if(n<=36)el=document.getElementById("q"+n);else el=document.getElementById("tf-q"+n);
+ if(n<=31){const labels=document.querySelectorAll(`#mcq-q${n} .option`);labels.forEach(l=>{const input=l.querySelector("input");if(input.value===correct)l.classList.add("correct-answer");if(input.checked&&!ok)l.classList.add("wrong-answer")})}
+ else if(n<=36){document.getElementById("q"+n).classList.add(ok?"correct-answer":"wrong-answer")}
+ else{const labels=document.querySelectorAll(`#tf-q${n} .tf-option`);labels.forEach(l=>{const input=l.querySelector("input");if(input.value===correct)l.classList.add("correct-answer");if(input.checked&&!ok)l.classList.add("wrong-answer")})}
+ const row=document.createElement("div");row.className="feedback "+(ok?"correct":"incorrect");row.innerHTML=`<b>Question ${n}: ${ok?"Correct":"Incorrect"}</b><br>Your answer: ${user||"Not answered"} · Correct answer: ${correct}`;results.appendChild(row);
+ });
+ const pct=Math.round(score/14*100);const band=calcBand(score);const heading=document.createElement("p");heading.className="score";heading.textContent=`Your score: ${score}/14 (${pct}%) · Band ${band}`;results.prepend(heading);const note=document.createElement("p");note.className="score-note";note.textContent="Correct answers are shown in green; incorrect selections are shown in red.";results.insertBefore(note,results.children[1]);results.classList.add("show");document.getElementById("submit").textContent="Review results";results.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function calcBand(s){const p=s/14;if(p>=.95)return"9.0";if(p>=.88)return"8.5";if(p>=.8)return"8.0";if(p>=.73)return"7.5";if(p>=.65)return"7.0";if(p>=.58)return"6.5";if(p>=.5)return"6.0";if(p>=.42)return"5.5";if(p>=.35)return"5.0";if(p>=.27)return"4.5";return"4.0"}
+document.getElementById("submit").addEventListener("click",checkAnswers);
+document.getElementById("resetTest").addEventListener("click",()=>{if(!confirm("Reset all answers, results and passage highlights?"))return;document.querySelectorAll('input[type="radio"]').forEach(e=>e.checked=false);Object.keys(summaryAssignments).forEach(k=>delete summaryAssignments[k]);selectedWord="";refreshDragUI();document.querySelectorAll(".correct-answer,.wrong-answer").forEach(e=>e.classList.remove("correct-answer","wrong-answer"));document.querySelectorAll("#passageText .highlight").forEach(e=>e.replaceWith(...e.childNodes));document.getElementById("results").classList.remove("show");document.getElementById("results").innerHTML="";document.getElementById("submit").textContent="Check answers";resetTimer();updateAnswered()});
+updateAnswered();
+</script>
+</body></html>
